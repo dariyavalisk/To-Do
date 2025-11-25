@@ -1,103 +1,73 @@
-#include <iostream> 
-#include <vector>
-#include <string>
+class Task:
+    def __init__(self, description):
+        self.description = description
+        self.status = False
 
-using namespace std;
 
-struct Task {
-    string description;
-    bool status;
-    Task(const string& task_name) : description(task_name), status(false) {}
-};
+class ToDoList:
+    def __init__(self):
+        self.todo = []
 
-class ToDoList {
-private:
-    vector<Task> todo;
+    def add_to_list(self, task_name):
+        self.todo.append(Task(task_name))
+        print("\tYour task was added successfully!")
 
-public:
-    void addtoList(const string& task_name) {
-        todo.push_back(Task(task_name));
-        cout << "\t Your Task added successfully to the List!! \n";
-    }
+    def view_list(self):
+        print("Tasks:")
+        for i, task in enumerate(self.todo, start=1):
+            status_msg = " (This task is already completed!)" if task.status else ""
+            print(f"{i}.) {task.description}{status_msg}")
 
-    void viewList() {
-        cout << "Tasks : \n";
-        for (size_t i = 0; i < todo.size(); i++) {
-            cout << i + 1 << ".) " << todo[i].description;
-            if (todo[i].status) {
-                cout << "  ( This Task is already completed!! )";
-            }
-            cout << endl;
-        }
-    }
+    def mark(self, index):
+        if 1 <= index <= len(self.todo):
+            self.todo[index - 1].status = True
+            print("Task marked as completed.")
+        else:
+            print("Invalid index!!")
 
-    void mark(size_t index) {
-        if (index >= 1 && index <= todo.size()) {
-            todo[index - 1].status = true;
-            cout << "Task marked as completed.\n";
-        } else {
-            cout << "Invalid index!!\n";
-        }
-    }
+    def remove(self, index):
+        if 1 <= index <= len(self.todo):
+            self.todo.pop(index - 1)
+            print("Task deleted.")
+        else:
+            print("Invalid index!!")
 
-    void remove(size_t index) {
-        if (index >= 1 && index <= todo.size()) {
-            todo.erase(todo.begin() + index - 1); // Fix here, adjusting for 1-based indexing
-            cout << "Task deleted.\n";
-        } else {
-            cout << "Invalid index!!\n";
-        }
-    }
-};
 
-int main() {
-    ToDoList todoID;
-    int option;
+def main():
+    todoID = ToDoList()
 
-    do {
-        cout << "\nMenu:\n";
-        cout << "1. Add Task\n";
-        cout << "2. Mark Task as Completed\n";
-        cout << "3. Display Tasks\n";
-        cout << "4. Delete Task\n";
-        cout << "5. Exit\n";
-        cout << "Enter your choice: ";
-        cin >> option;
+    while True:
+        print("\nMenu:")
+        print("1. Add Task")
+        print("2. Mark Task as Completed")
+        print("3. Display Tasks")
+        print("4. Delete Task")
+        print("5. Exit")
 
-        switch (option) {
-            case 1: {
-                string details;
-                cout << "Enter task description: ";
-                cin.ignore();
-                getline(cin, details);
-                todoID.addtoList(details);
-                break;
-            }
-            case 2: {
-                size_t taskIndex;
-                cout << "Enter task index to mark as completed: ";
-                cin >> taskIndex;
-                todoID.mark(taskIndex);
-                break;
-            }
-            case 3:
-                todoID.viewList();
-                break;
-            case 4: {
-                size_t taskIndex;
-                cout << "Enter task index to remove: ";
-                cin >> taskIndex;
-                todoID.remove(taskIndex);
-                break;
-            }
-            case 5:
-                cout << "Exiting from program.\n";
-                break;
-            default:
-                cout << "Invalid choice of operation. Please choose from the above options.\n";
-        }
+        option = input("Enter your choice: ")
 
-    } while (option != 5);
+        if option == "1":
+            details = input("Enter task description: ")
+            todoID.add_to_list(details)
 
-    return 0;
-}
+        elif option == "2":
+            taskIndex = int(input("Enter task index to mark as completed: "))
+            todoID.mark(taskIndex)
+
+        elif option == "3":
+            todoID.view_list()
+
+        elif option == "4":
+            taskIndex = int(input("Enter task index to remove: "))
+            todoID.remove(taskIndex)
+
+        elif option == "5":
+            print("Exiting from program.")
+            break
+
+        else:
+            print("Invalid choice of operation. Please choose from the above options.")
+
+
+if __name__ == "__main__":
+    main()
